@@ -23,10 +23,10 @@
 
       <nav>
         <button data-vista="inicio" class="activo">Inicio</button>
-        <button data-vista="tareas">Tareas</button>
-        <button data-vista="aprender">Aprender</button>
+        <button data-vista="tareas">Tasks</button>
+        <button data-vista="aprender">Learn</button>
         <button data-vista="pomodoro">Pomodoro</button>
-        <button data-vista="ejercicio">Ejercicio</button>
+        <button data-vista="ejercicio">Exercise</button>
       </nav>
     </aside>
 
@@ -44,12 +44,12 @@
           </article>
           <article class="tarjeta">
             <h2>Hoy</h2>
-            <p class="dato"><b id="resTareas">0</b> tareas pendientes</p>
-            <p class="dato"><b id="resBloques">0</b> bloques de estudio</p>
-            <p class="dato"><b id="resMinutos">0</b> minutos de enfoque</p>
+            <p class="dato"><b id="resTareas">0</b> pending tasks</p>
+            <p class="dato"><b id="resBloques">0</b> study blocks</p>
+            <p class="dato"><b id="resMinutos">0</b> minutes of focus</p>
           </article>
           <article class="tarjeta ancha">
-            <h2 id="tituloHorario">Mi horario</h2>
+            <h2 id="tituloHorario">My schedule</h2>
             <ul id="listaHorario" class="lista"></ul>
           </article>
         </div>
@@ -57,11 +57,11 @@
 
       <!-- TAREAS -->
       <section id="tareas" class="vista">
-        <header><h1>Tareas</h1><p>Una cosa a la vez.</p></header>
+        <header><h1>Tasks</h1><p>One thing at a time.</p></header>
         <article class="tarjeta">
           <form id="formTarea" class="fila">
-            <input name="texto" placeholder="Nueva tarea" required>
-            <button class="btn">Añadir</button>
+            <input name="texto" placeholder="New task" required>
+            <button class="btn">Add</button>
           </form>
           <ul id="listaTareas" class="lista"></ul>
         </article>
@@ -69,12 +69,12 @@
 
       <!-- APRENDER -->
       <section id="aprender" class="vista">
-        <header><h1>Cosas por aprender</h1><p>Toca el estado para avanzar.</p></header>
+        <header><h1>Things to learn</h1><p>Timothy</p></header>
         <article class="tarjeta">
           <form id="formAprender" class="fila">
             <input name="texto" placeholder="Ej: rigging en Blender" required>
-            <input name="nota" placeholder="Nota o enlace (opcional)">
-            <button class="btn">Añadir</button>
+            <input name="nota" placeholder="Note or link (optional)">
+            <button class="btn">Add</button>
           </form>
           <ul id="listaAprender" class="lista"></ul>
         </article>
@@ -82,27 +82,27 @@
 
       <!-- POMODORO -->
       <section id="pomodoro" class="vista">
-        <header><h1>Pomodoro</h1><p>Arma tus bloques de estudio y ponles nombre.</p></header>
+        <header><h1>Pomodoro</h1><p>Timothy would like to see me study. Think about him.</p></header>
         <div class="rejilla">
           <article class="tarjeta centro">
-            <p id="bloqueActual" class="chip">Sin bloque</p>
+            <p id="bloqueActual" class="chip">No block</p>
             <div class="anillo" id="anillo"><div id="tiempoPomo">25:00</div></div>
             <div class="fila centrada">
-              <button class="btn" id="pomoIniciar">Iniciar</button>
-              <button class="btn claro" id="pomoReiniciar">Reiniciar</button>
-              <button class="btn claro" id="pomoSaltar">Saltar</button>
+              <button class="btn" id="pomoIniciar">Start</button>
+              <button class="btn claro" id="pomoReiniciar">Reset</button>
+              <button class="btn claro" id="pomoSaltar">Skip</button>
             </div>
           </article>
           <article class="tarjeta">
-            <h2>Mis bloques</h2>
+            <h2>My blocks</h2>
             <ul id="listaBloques" class="lista"></ul>
             <form id="formBloque" class="columna">
-              <input name="nombre" placeholder="Nombre del bloque" required>
+              <input name="nombre" placeholder="Block name" required>
               <div class="fila">
-                <label>Estudio (min)<input type="number" name="estudio" value="25" min="1" max="180" required></label>
-                <label>Descanso (min)<input type="number" name="descanso" value="5" min="0" max="60" required></label>
+                <label>Study (min)<input type="number" name="estudio" value="25" min="1" max="180" required></label>
+                <label>Break (min)<input type="number" name="descanso" value="5" min="0" max="60" required></label>
               </div>
-              <button class="btn">Añadir bloque</button>
+              <button class="btn">Add block</button>
             </form>
           </article>
         </div>
@@ -110,22 +110,22 @@
 
       <!-- EJERCICIO -->
       <section id="ejercicio" class="vista">
-        <header><h1>Ejercicio</h1><p>A tu ritmo. Si algo duele, para.</p></header>
+        <header><h1>Exercise</h1><p>Remember Nichole. Diana, Selina TIMOTHYYY</p></header>
         <article class="tarjeta" id="resumenRutina">
-          <h2>Rutina de hoy</h2>
+          <h2>Today's routine</h2>
           <ul id="listaRutina" class="lista"></ul>
-          <button class="btn" id="empezar">Comenzar entrenamiento</button>
+          <button class="btn" id="empezar">Start training</button>
         </article>
         <article class="tarjeta" id="progreso">
-          <h2>Mi progreso</h2>
+          <h2>My progress</h2>
           <form id="formProgreso" class="fila">
-            <input type="file" name="foto" accept="image/*" required aria-label="Foto de progreso">
-            <input name="nota" placeholder="Nota (opcional)" maxlength="60">
-            <button class="btn">Guardar foto</button>
+            <input type="file" name="foto" accept="image/*" required aria-label="Progress photo">
+            <input name="nota" placeholder="Note (optional)" maxlength="60">
+            <button class="btn">Save photo</button>
           </form>
           <div id="galeria"></div>
         </article>
-        <dialog id="visor"><img alt="Foto de progreso ampliada"><form method="dialog"><button class="btn">Cerrar</button></form></dialog>
+        <dialog id="visor"><img alt="Progress photo enlarged"><form method="dialog"><button class="btn">Close</button></form></dialog>
 
         <article class="tarjeta guia" id="guia" hidden>
           <div class="referencia">
@@ -139,9 +139,9 @@
             <div class="barra"><i id="ejBarra"></i></div>
             <p id="ejDesc"></p>
             <div class="fila centrada">
-              <button class="btn" id="ejPausa">Pausar</button>
-              <button class="btn claro" id="ejSaltar">Siguiente</button>
-              <button class="btn claro" id="ejSalir">Salir</button>
+              <button class="btn" id="ejPausa">Pause</button>
+              <button class="btn claro" id="ejSaltar">Next</button>
+              <button class="btn claro" id="ejSalir">Exit</button>
             </div>
           </div>
         </article>

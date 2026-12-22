@@ -31,16 +31,62 @@ const horarioPorDia = {
 };
 
 // ---------- Rutina: cámbiala aquí ----------
-// seg = duración. img = ruta de tu foto o gif, por ejemplo 'img/plancha.gif'
-const rutina = [
-  { nombre: 'Rotación de hombros', seg: 30, img: 'img/hombros.gif', desc: 'Círculos grandes hacia adelante y hacia atrás, despacio.' },
-  { nombre: 'Sentadilla sumo', seg: 40, img: 'img/sentadilla.gif', desc: 'Pies más anchos que la cadera, puntas hacia afuera. Baja con la espalda recta.' },
-  { nombre: 'Descanso', seg: 20, img: 'img/descanso.gif', desc: 'Respira profundo y toma agua.' },
-  { nombre: 'Puente de glúteo', seg: 40, img: 'img/puente.gif', desc: 'Boca arriba, rodillas dobladas. Sube la cadera y aprieta arriba.' },
-  { nombre: 'Plancha', seg: 20, img: 'img/plancha.gif', desc: 'Antebrazos en el suelo, cuerpo en línea recta, sin dejar de respirar.' },
-  { nombre: 'Dead bug', seg: 40, img: 'img/deadbug.gif', desc: 'Boca arriba, estira brazo y pierna contrarios sin despegar la espalda baja.' },
-  { nombre: 'Estiramiento', seg: 45, img: 'img/estiramiento.gif', desc: 'Estira piernas, espalda y hombros con calma.' }
+// seg = duración. img = tu foto o gif; si el archivo no existe, sale un dibujo animado.
+// El primero es el calentamiento y el último el estiramiento; los del medio se repiten.
+const ejercicios = [
+  { nombre:'Rotación de hombros', seg:30, img:'img/hombros.gif', poses:['parada','brazos'], desc:'Círculos grandes hacia adelante y hacia atrás, despacio.' },
+  { nombre:'Sentadilla sumo', seg:40, img:'img/sentadilla.gif', poses:['sumoAr','sumoAb'], desc:'Pies más anchos que la cadera, puntas hacia afuera. Baja con la espalda recta.' },
+  { nombre:'Puente de glúteo', seg:40, img:'img/puente.gif', poses:['puenteAb','puenteAr'], desc:'Boca arriba, rodillas dobladas. Sube la cadera y aprieta arriba.' },
+  { nombre:'Flexiones en la pared', seg:40, img:'img/flexiones.gif', poses:['paredA','paredB'], desc:'Manos en la pared, cuerpo recto. Acerca el pecho y empuja.' },
+  { nombre:'Remo con morral', seg:40, img:'img/remo.gif', poses:['remoA','remoB'], desc:'Inclínate con la espalda recta y lleva el morral hacia el ombligo.' },
+  { nombre:'Plancha', seg:20, img:'img/plancha.gif', poses:['plancha','plancha2'], desc:'Antebrazos en el suelo, cuerpo en línea recta, sin dejar de respirar.' },
+  { nombre:'Dead bug', seg:40, img:'img/deadbug.gif', poses:['bugA','bugB'], desc:'Boca arriba, estira brazo y pierna contrarios sin despegar la espalda baja.' },
+  { nombre:'Estiramiento', seg:45, img:'img/estiramiento.gif', poses:['estA','estB'], desc:'Estira piernas, espalda y hombros con calma.' }
 ];
+const RONDAS = 3, SEG_DESCANSO = 20;
+
+// Arma la secuencia completa con un descanso entre cada ejercicio
+const circuito = ejercicios.slice(1, -1);
+const rutina = [ejercicios[0], ...Array(RONDAS).fill(circuito).flat(), ejercicios[ejercicios.length - 1]]
+  .flatMap((e, i) => i === 0 ? [e] : [{
+    nombre: 'Descanso', seg: SEG_DESCANSO, img: 'img/descanso.gif', poses: ['parada', 'parada'],
+    desc: `Respira profundo y toma agua. Sigue: ${e.nombre}.`
+  }, e]);
+
+// ---------- Dibujos animados de cada ejercicio ----------
+// Cada pose: cabeza, hombro, cadera, codo1, mano1, codo2, mano2, rodilla1, pie1, rodilla2, pie2
+const POSES = {
+  parada:  [100,38, 100,62, 100,112, 80,88, 74,114, 120,88, 126,114, 90,146, 86,180, 110,146, 114,180],
+  brazos:  [100,38, 100,62, 100,112, 70,52, 56,30, 130,52, 144,30, 90,146, 86,180, 110,146, 114,180],
+  sumoAb:  [100,62, 100,86, 100,136, 84,108, 98,104, 116,108, 102,104, 58,142, 56,180, 142,142, 144,180],
+  sumoAr:  [100,42, 100,66, 100,116, 84,90, 98,86, 116,90, 102,86, 76,148, 60,180, 124,148, 140,180],
+  puenteAb:[30,166, 52,172, 108,172, 76,176, 100,178, 76,176, 100,178, 136,138, 150,180, 136,138, 150,180],
+  puenteAr:[30,166, 52,170, 104,138, 76,176, 100,178, 76,176, 100,178, 142,132, 150,180, 142,132, 150,180],
+  plancha: [38,128, 60,140, 116,154, 60,176, 84,178, 60,176, 84,178, 146,166, 176,178, 146,166, 176,178],
+  plancha2:[38,125, 60,137, 116,150, 60,176, 84,178, 60,176, 84,178, 146,164, 176,178, 146,164, 176,178],
+  bugA:    [34,168, 58,172, 112,172, 58,144, 58,116, 58,144, 58,116, 112,132, 146,132, 112,132, 146,132],
+  bugB:    [34,168, 58,172, 112,172, 36,150, 14,142, 58,144, 58,116, 112,132, 146,132, 146,160, 180,166],
+  estA:    [100,80, 100,104, 100,156, 92,132, 96,160, 108,132, 104,160, 140,168, 178,178, 140,168, 178,178],
+  estB:    [138,112, 124,126, 100,156, 144,150, 168,164, 144,150, 168,164, 140,168, 178,178, 140,168, 178,178],
+  paredA:  [112,44, 106,66, 90,114, 134,76, 164,68, 134,76, 164,68, 76,146, 62,180, 76,146, 62,180],
+  paredB:  [136,54, 126,74, 100,118, 130,104, 164,68, 130,104, 164,68, 82,148, 62,180, 82,148, 62,180],
+  remoA:   [146,70, 126,82, 82,116, 130,112, 134,142, 130,112, 134,142, 98,148, 84,180, 98,148, 84,180],
+  remoB:   [146,70, 126,82, 82,116, 96,86, 114,112, 96,86, 114,112, 98,148, 84,180, 98,148, 84,180]
+};
+
+function dibujo([a, b]) {
+  const punto = (v, n) => `${v[n * 2]} ${v[n * 2 + 1]}`;
+  const trazo = v => [[1, 2], [1, 3, 4], [1, 5, 6], [2, 7, 8], [2, 9, 10]]
+    .map(l => 'M' + l.map(n => punto(v, n)).join('L')).join('');
+  const A = POSES[a], B = POSES[b];
+  const anima = (attr, x, y) => `<animate attributeName="${attr}" values="${x};${y};${x}" dur="3.6s" repeatCount="indefinite"/>`;
+  const pared = a.startsWith('pared') ? '<path d="M170 20V182" stroke="#9db4dc" stroke-width="6"/>' : '';
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="400" height="400">
+<rect width="200" height="200" rx="18" fill="#eaf2ff"/><path d="M10 182H190" stroke="#9db4dc" stroke-width="3"/>${pared}
+<path fill="none" stroke="#24447a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" d="${trazo(A)}">${anima('d', trazo(A), trazo(B))}</path>
+<circle r="14" fill="#24447a" cx="${A[0]}" cy="${A[1]}">${anima('cx', A[0], B[0])}${anima('cy', A[1], B[1])}</circle></svg>`;
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
 
 // ---------- Sonido y avisos ----------
 let audio;
@@ -292,7 +338,7 @@ alEnviar('#formBloque', d => {
 });
 
 // ---------- Ejercicio ----------
-rutina.forEach(e => $('#listaRutina').append(fila(e.nombre, `${e.seg} segundos`)));
+ejercicios.forEach(e => $('#listaRutina').append(fila(e.nombre, `${e.seg} segundos`)));
 
 let paso = 0, ejRestante = 0, ejFin = 0, idEj = null;
 function pausarEj() { clearInterval(idEj); idEj = null; $('#ejPausa').textContent = 'Continuar'; }
@@ -313,14 +359,12 @@ function mostrar(i) {
   $('#ejPaso').textContent = `${i + 1} de ${rutina.length}`;
   $('#ejNombre').textContent = e.nombre;
   $('#ejDesc').textContent = e.desc;
-  $('#ejDibujo').textContent = `Aquí va tu imagen: ${e.img}`;
-  $('#ejDibujo').hidden = false;
-  $('#ejImg').hidden = true;
-  if (e.img) {
-    $('#ejImg').onload = () => { $('#ejImg').hidden = false; $('#ejDibujo').hidden = true; };
-    $('#ejImg').src = e.img;
-    $('#ejImg').alt = e.nombre;
-  }
+  $('#ejDibujo').hidden = true;
+  const img = $('#ejImg');
+  img.hidden = false;
+  img.alt = e.nombre;
+  img.onerror = () => { img.onerror = null; img.src = dibujo(e.poses); };
+  img.src = e.img;
   pintarEj();
   seguirEj();
 }
@@ -338,10 +382,9 @@ function siguienteEj() {
 function tickEj() {
   ejRestante = Math.max(0, Math.round((ejFin - Date.now()) / 1000));
   pintarEj();
-  if (ejRestante === 0) { alarma(2); siguienteEj(); }
+  if (ejRestante === 0) siguienteEj(); // sin sonido, para no despertar a nadie
 }
 $('#empezar').onclick = () => {
-  activarAudio();
   $('#resumenRutina').hidden = true;
   $('#progreso').hidden = true;
   $('#guia').hidden = false;
